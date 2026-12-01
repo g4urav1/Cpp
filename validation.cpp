@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <regex>
 using namespace std;
@@ -18,6 +19,7 @@ public:
         this->phone = phone;
         this->password = password;
     }
+
     void print()
     {
         cout << name << endl;
@@ -27,25 +29,25 @@ public:
 
     void setname(string name)
     {
-        bool valid = true;
+        // bool valid = true;
 
-        for (int i = 0; i < name.length(); i++)
-        {
-            if (!(name.at(i) >= 65 && name.at(i) <= 90) &&
-                !(name.at(i) >= 97 && name.at(i) <= 122) &&
-                !(name.at(i) == 32))
-            {
-                valid = false;
-                break;
-            }
-        }
+        // for (int i = 0; i < name.length(); i++)
+        // {
+        //     if (!(name.at(i) >= 65 && name.at(i) <= 90) &&
+        //         !(name.at(i) >= 97 && name.at(i) <= 122) &&
+        //         !(name.at(i) == 32))
+        //     {
+        //         valid = false;
+        //         break;
+        //     }
+        // }
 
-        if (valid)
+        regex pattern(R"(^[A-Za-z ]+$)");
+
+        if (regex_match(name, pattern))
         {
             this->name = name;
-            cout << "\n"
-                 << "Name Changed"
-                 << endl;
+            cout << "\nName Changed" << endl;
         }
         else
         {
@@ -60,30 +62,43 @@ public:
         if (regex_match(mail, pattern))
         {
             this->email = mail;
-            cout << "\n"
-                 << "email Changed"
-                 << endl;
+            cout << "\nemail Changed" << endl;
         }
     }
 
     void setPhone(long long int phone)
     {
-        int len = to_string(abs(phone)).length();
-        if (len == 10)
+        // int len = to_string(abs(phone)).length();
+
+        // if (len == 10)
+        // {
+        //     this->phone = phone;
+        //     cout << "\nPhone changed" << endl;
+        // }
+
+        regex pattern(R"(^[0-9]{10}$)");
+
+        if (regex_match(to_string(phone), pattern))
         {
             this->phone = phone;
-            cout << "\n"
-                 << "Phone changed"
-                 << endl;
+            cout << "\nPhone changed" << endl;
         }
     }
+
     void setPassword(string password)
     {
-        if (password.length() >= 8)
+        // if (password.length() >= 8)
+        // {
+        //     this->password = password;
+        //     cout << "\nPassword changed" << "\n" << endl;
+        // }
+
+        regex pattern(R"(^.{8,}$)");
+
+        if (regex_match(password, pattern))
         {
             this->password = password;
-            cout << "\n"
-                 << "Password changed" << "\n"
+            cout << "\nPassword changed" << "\n"
                  << endl;
         }
     }
